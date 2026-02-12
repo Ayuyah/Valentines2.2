@@ -63,42 +63,45 @@
   
   <script src= "scriptd/script.js" src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js">
 
-// Auto-grow for textarea
+    // Initialize EmailJS FIRST
+(function () {
+  emailjs.init("oWTb7ROdd_eLZWr0a");
+})();
+
+// Auto-grow textarea
 function autoGrow(textarea) {
   textarea.style.height = "auto";
   textarea.style.height = textarea.scrollHeight + "px";
 }
 
-// Sending the message via EmailJS
+// Send message
 function sendMessage() {
   const msgBox = document.getElementById("message");
-  const msg = msgBox.value.trim();
   const response = document.getElementById("response");
+  const msg = msgBox.value.trim();
 
-  if (msg === "") {
+  if (!msg) {
     response.innerText = "Ama uko shy 😅";
     response.style.opacity = 1;
     return;
   }
 
-  emailjs.send("service_tw9ppoe", "template_6up77ny", {
-    message: msg
-  })
-  .then(() => {
-    response.innerText = "I've read it and it means more than you know 💖";
-    response.style.opacity = 1;
-    msgBox.value = "";
-  })
-  .catch(() => {
-    response.innerText = "Something went wrong, but your words still matter 💌";
-    response.style.opacity = 1;
-  });
+  emailjs
+    .send("service_tw9ppoe", "template_6up77ny", {
+      message: msg   // ⚠️ MUST MATCH template variable name
+    })
+    .then(() => {
+      response.innerText = "I've read it and it means more than you know 💖";
+      response.style.opacity = 1;
+      msgBox.value = "";
+      msgBox.style.height = "auto";
+    })
+    .catch((error) => {
+      console.error("EmailJS Error:", error);
+      response.innerText = "Something went wrong, but your words still matter 💌";
+      response.style.opacity = 1;
+    });
 }
-
-// Initialize EmailJS with your public key
-(function() {
-  emailjs.init("oWTb7ROdd_eLZWr0a");
-})();
   </script>
-</body>
-</html>
+  </body>
+  </html>
