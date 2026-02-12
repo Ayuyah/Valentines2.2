@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memories To Make</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body {
+      height: 90vh;
+      background-image: url("photospage.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    @media screen and (max-width: 768px) {
+      body {
+        height: 100vh;
+        background-image: url("mobilephotopage.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+      .container {
+        width: 100%;
+        min-height: 100vh;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .photostitle{
+        margin-top: 3%;
+      }
+
+      .photos-area {
+        position: relative;
+        width: 90%;
+        height: 70vh;
+        margin-top: 20px;
+      }
+
+      .photo {
+        position: absolute;
+        width: 120px;
+        max-width: 40%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        padding: 4px;
+      }
+
+      .p1{
+        top: 7%;
+        left: 15%;
+        transform: rotate(-10deg);
+      }
+
+      .p2{
+        top: 18%;
+        left: 45%;
+      }
+      .p3{
+        top: 35%;
+        left: 20%;
+      }
+      .p4{
+        top: 40%;
+        left: 65%;
+      }
+      .p5{
+        top: 60%;
+        left: 40%;
+        z-index: 1;
+      }
+
+      .ticketsback img{
+        position: absolute;
+        content: url('mobileback.png');
+        top: 40px;
+        width: 60px;
+        left: 110px;
+    }
+
+
+    }
+  </style>
+</head>
+<body>
+  <section class="container">
+    <div class="photostitle">
+      <h1 class="title">Memories To Make</h1>
+    </div>
+
+    <div class="photos-area">
+      <img src="Snapchat101.jpg" alt="" class="photo p1">
+      <img src="Snapchat102.jpg" alt="" class="photo p2">
+      <img src="Snapchat103.jpg" alt="" class="photo p5">
+      <img src="Snapchat104.jpg" alt="" class="photo p3">
+      <img src="Snapchat105.jpg" alt="" class="photo p4">
+    </div>
+
+    <div class="ticketsback">
+      <a href="page4.html"><img src="assets/back.png" alt=""></a>
+    </div>
+  </section>
+  
+</body>
+</html>
